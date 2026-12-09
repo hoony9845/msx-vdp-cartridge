@@ -46,7 +46,7 @@ pro = {
                 "allow_blind_buried_vias": False, "allow_microvias": False,
             },
             "rule_severities": {
-                # The Pico module and the HDMI shell deliberately overhang the board edge
+                # The RP2350 module and the HDMI shell deliberately overhang the board edge
                 "courtyards_overlap": "error",
                 "silk_edge_clearance": "ignore",
                 "silk_over_copper": "warning",

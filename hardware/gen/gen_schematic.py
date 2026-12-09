@@ -49,7 +49,7 @@ def custom_symbol_text(name, lib_prefix):
     bottom = top - (rows - 1) * GRID
     body_top, body_bot = top + GRID, bottom - GRID
     full = lib_prefix + name
-    ref = {"MSX_Cartridge": "J", "HDMI_A": "J", "Pico_Plus_2": "M"}.get(name, "U")
+    ref = {"MSX_Cartridge": "J", "HDMI_A": "J"}.get(name, "U")
     font = "(effects (font (size 1.27 1.27)))"
     lines = [
         f"(symbol {q(full)} (pin_names (offset 1.016)) (exclude_from_sim no) (in_bom yes) (on_board yes)",
@@ -122,7 +122,7 @@ for i, ref in enumerate(["R9", "C1", "C2", "C3", "C4", "C5", "C6", "C7", "D1"]):
 PLACE["SW1"] = (88.9, 190.5)
 PLACE["R10"] = (30.48 + 10 * 15.24, 248.92)
 PLACE["R11"] = (30.48 + 11 * 15.24, 248.92)
-MODULE_NAME = {"picoplus2": "Pimoroni Pico Plus 2", "core2350b": "Waveshare Core2350B"}[design.VARIANT]
+MODULE_NAME = "Waveshare Core2350B"
 
 items = []            # schematic body items
 instances = []        # (reference) for sanity

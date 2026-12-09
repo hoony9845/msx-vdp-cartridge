@@ -1,9 +1,8 @@
 /*
  * Board-specific pin assignment. See docs/hardware.md for the wiring.
  *
- * The bus pins are chosen so that they are all reachable on the Pico-style
- * header of the Pimoroni Pico Plus 2 (GP0-GP22, GP26-GP28). A generic
- * RP2350B core board exposes all 48 GPIOs, so the same map works there too.
+ * The bus pins are GP0-GP22 and GP26-GP28. An RP2350B core board exposes
+ * all 48 GPIOs, so the same map works on other boards too.
  *
  * NOTE: the PIO programs in bus.pio hard-code PIN_CS; keep them in sync
  * (checked by a static_assert in bus.c).
@@ -32,14 +31,12 @@
 #define PIN_DVI_D1   18
 
 /* ---- PSRAM (VRAM) ---- */
-#if defined(PIMORONI_PICO_PLUS2_RP2350)
-#define PIN_PSRAM_CS PIMORONI_PICO_PLUS2_PSRAM_CS_PIN   /* GPIO 47 */
-#elif defined(WAVESHARE_CORE2350B)
-#define PIN_PSRAM_CS WAVESHARE_CORE2350B_PSRAM_CS_PIN   /* GPIO 47 (B1/B2 versions) */
+#if defined(WAVESHARE_CORE2350B)
+#define PIN_PSRAM_CS WAVESHARE_CORE2350B_PSRAM_CS_PIN   /* GPIO 47 (B2 version) */
 #elif defined(V9990_PSRAM_CS_PIN)
 #define PIN_PSRAM_CS V9990_PSRAM_CS_PIN                 /* -DV9990_PSRAM_CS_PIN=... */
 #else
-#error "No PSRAM CS pin: build for pimoroni_pico_plus2_rp2350 or set V9990_PSRAM_CS_PIN"
+#error "No PSRAM CS pin: build for waveshare_core2350b or set V9990_PSRAM_CS_PIN"
 #endif
 
 #endif

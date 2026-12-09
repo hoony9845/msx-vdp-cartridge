@@ -1,9 +1,9 @@
-# 하드웨어 결선 (프로토타입: Pimoroni Pico Plus 2)
+# 하드웨어 결선 (Waveshare Core2350B)
 
 MSX 슬롯은 5V, RP2350은 3.3V이므로 모든 신호를 74LVC 계열(3.3V 전원, 5V 입력 허용)로 버퍼링한다.
 
 ```
-MSX 슬롯 (5V)                                  Pico Plus 2 (3.3V)
+MSX 슬롯 (5V)                                  Core2350B (3.3V)
 ──────────────                                 ──────────────────
 A7 A6 A5 A4 /IORQ /M1 ─► U3 74HCT688 ─ /CS ─┐       (비교값 A7-A4: SW1이 0110 / 1000 선택)
                                             ├─► U2 74LVC245 (A→B 고정) ─► GP20 (/CS)
@@ -13,7 +13,7 @@ D0-D7 ◄──────────────► U1 74LVC245 (DIR=/RD, /OE
 /INT  ◄─ U4 74LVC07 ◄─ GP27
 /WAIT ◄─ U4 74LVC07 ◄─ GP28
 /BUSDIR ◄─ U4 74LVC07 ◄─ U5 74HCT32 (/CS OR /RD)
-+5V ──► D1 B5819W (쇼트키) ──► VSYS
++5V ──► D1 B5819W (쇼트키) ──► VBUS
 /CS ──► R9 10k ──► 3V3 (MSX 전원이 꺼진 채 USB로만 켜졌을 때 U1을 꺼 둠)
                                                GP12-19 ─► R1-R8 270Ω ─► HDMI(DVI) 커넥터
 ```

@@ -30,13 +30,11 @@ MSX 실기기에서 **V9990(GFX9000)과 V9968을 가장 저렴하게 경험**해
 스위치가 포트 디코더와 펌웨어 선택을 함께 바꾼다. 스위치 없는 rev 0.1 기판은 펌웨어 설정(`-DMSX_VDP_SWITCH=OFF`, USB 시리얼 `chip v9968`)으로 고른다.
 자세한 내용은 [docs/v9968.md](docs/v9968.md)
 
-- 프로토타입 보드: **Pimoroni Pico Plus 2** (RP2350B, 플래시 16MB, PSRAM 8MB)
-  또는 **Waveshare Core2350B1/B2** (`-DPICO_BOARD=waveshare_core2350b`)
+- 프로토타입 보드: **Waveshare Core2350B2** (`-DPICO_BOARD=waveshare_core2350b`)
 - 결선: [docs/hardware.md](docs/hardware.md)
 - 카트리지 PCB (KiCad 8, JLCPCB 주문용 거버 포함): [hardware/](hardware/README.md)
 
-> **실기 검증된 조합은 하나뿐이다:** Core2350B판 PCB(rev 0.3) + **Waveshare Core2350B2**(PSRAM 8MB).
-> Pico Plus 2판 PCB와 Core2350B1(PSRAM 2MB)은 제작·검증하지 않았다.
+> **실기 검증된 조합:** Core2350B판 PCB(rev 0.3) + **Waveshare Core2350B2**(PSRAM 8MB).
 
 ## 구조
 
@@ -234,13 +232,11 @@ V9968 cartridge, ports 88h–8Fh). The switch changes both the port decoder and 
 On the rev 0.1 board without the switch, choose in the firmware (`-DMSX_VDP_SWITCH=OFF`, USB serial `chip v9968`).
 Details: [docs/v9968.md](docs/v9968.md) (Korean)
 
-- Prototype boards: **Pimoroni Pico Plus 2** (RP2350B, 16MB flash, 8MB PSRAM)
-  or **Waveshare Core2350B1/B2** (`-DPICO_BOARD=waveshare_core2350b`)
+- Prototype boards: **Waveshare Core2350B2** (`-DPICO_BOARD=waveshare_core2350b`)
 - Wiring: [docs/hardware.md](docs/hardware.md) (Korean)
 - Cartridge PCB (KiCad 8, with Gerbers for JLCPCB): [hardware/](hardware/README.md) (Korean)
 
-> **Only one combination has been verified on hardware:** the Core2350B PCB (rev 0.3) + **Waveshare Core2350B2** (8MB PSRAM).
-> The Pico Plus 2 PCB and the Core2350B1 (2MB PSRAM) have not been built or tested.
+> **Verified on hardware:** the Core2350B PCB (rev 0.3) + **Waveshare Core2350B2** (8MB PSRAM).
 
 ## Layout
 

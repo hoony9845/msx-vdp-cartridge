@@ -518,7 +518,7 @@
       (property "Value" "Core2350B" (at -10.16 -41.91 0) (effects (font (size 1.27 1.27)) (justify left top)))
       (property "Footprint" "" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
       (property "Datasheet" "" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
-      (property "Description" "Waveshare Core2350B (RP2350B, 16MB flash, PSRAM on B1/B2), four 2x8 headers" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
+      (property "Description" "Waveshare Core2350B (RP2350B, 16MB flash, PSRAM on B2), four 2x8 headers" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
       (symbol "Core2350B_0_1" (rectangle (start -10.16 43.18) (end 10.16 -40.64) (stroke (width 0.254) (type default)) (fill (type background))))
       (symbol "Core2350B_1_1"
         (pin power_in line (at -12.7 40.64 0) (length 2.54) (name "GND" (effects (font (size 1.27 1.27)))) (number "1" (effects (font (size 1.27 1.27)))))

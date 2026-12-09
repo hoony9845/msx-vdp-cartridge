@@ -1,9 +1,9 @@
 cmake_minimum_required(VERSION 3.13)
 
-# Defaults for the Pimoroni Pico Plus 2; override on the command line, e.g.
-#   cmake -DPICO_BOARD=waveshare_core2350b ...        (Waveshare Core2350B1/B2)
+# Default: Waveshare Core2350B2; override on the command line for other
+# RP2350B boards, e.g.
 #   cmake -DPICO_BOARD=<board> -DV9990_PSRAM_CS_PIN=<gpio> ...
-set(PICO_BOARD pimoroni_pico_plus2_rp2350 CACHE STRING "Board type")
+set(PICO_BOARD waveshare_core2350b CACHE STRING "Board type")
 list(APPEND PICO_BOARD_HEADER_DIRS ${CMAKE_CURRENT_LIST_DIR}/boards)
 set(PICO_PLATFORM rp2350-arm-s CACHE STRING "Platform")
 
@@ -35,7 +35,7 @@ pico_generate_pio_header(msx_v9990 ${CMAKE_CURRENT_LIST_DIR}/src/bus.pio)
 target_include_directories(msx_v9990 PRIVATE src ${CORE_DIR})
 target_compile_options(msx_v9990 PRIVATE -Wall -Wextra -Wno-unused-parameter -O2)
 
-set(V9990_PSRAM_CS_PIN "" CACHE STRING "PSRAM CS GPIO for boards other than the Pico Plus 2")
+set(V9990_PSRAM_CS_PIN "" CACHE STRING "PSRAM CS GPIO for boards other than the Core2350B")
 if(V9990_PSRAM_CS_PIN)
     target_compile_definitions(msx_v9990 PRIVATE V9990_PSRAM_CS_PIN=${V9990_PSRAM_CS_PIN})
 endif()

@@ -1,6 +1,6 @@
 /*
  * Waveshare Core2350B (RP2350B, 16MB W25Q128 flash, PSRAM on GPIO47 for the
- * B1 / B2 versions). https://www.waveshare.com/wiki/Core2350B0
+ * B2 version). https://www.waveshare.com/wiki/Core2350B0
  *
  * Board header for this project (not part of the pico-sdk).
  */

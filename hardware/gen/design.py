@@ -8,15 +8,12 @@ See docs/hardware.md for the reasoning behind the circuit.
 
 import os
 
-# Which RP2350 module the cartridge carries:
-#   picoplus2 : Pimoroni Pico Plus 2 (Pico form factor, USB-C on the module)
-#   core2350b : Waveshare Core2350B (25.4mm square, 64 pins, PSRAM on the back:
-#               mount on pin headers). USB/BOOTSEL/RESET live on Waveshare's
-#               FFC USB adapter. Needs the B1 (2MB) or B2 (8MB) PSRAM version.
-VARIANT = os.environ.get("MSX_VARIANT", "picoplus2")
-assert VARIANT in ("picoplus2", "core2350b"), VARIANT
+# The RP2350 module the cartridge carries: Waveshare Core2350B (25.4mm square,
+# 64 pins, PSRAM on the back: mount on pin headers). USB/BOOTSEL/RESET live on
+# Waveshare's FFC USB adapter. Needs the B2 (8MB PSRAM) version.
+VARIANT = "core2350b"
 
-PROJECT = "msx_v9990_cart" if VARIANT == "picoplus2" else "msx_v9990_cart_core2350b"
+PROJECT = "msx_v9990_cart_core2350b"
 LIB = "msx_v9990"          # project symbol / footprint library nickname
 
 # ---------------------------------------------------------------------------
@@ -83,17 +80,6 @@ SYMBOLS = {
          ("11", "5A", I), ("13", "6A", I)],
         [("14", "VCC", PI), ("2", "1Y", OC), ("4", "2Y", OC), ("6", "3Y", OC),
          ("8", "4Y", OC), ("10", "5Y", OC), ("12", "6Y", OC), ("7", "GND", PI)]),
-    "Pico_Plus_2": ("Pimoroni Pico Plus 2 (RP2350B, 16MB flash, 8MB PSRAM), Pico pinout",
-        [("1", "GP0", B), ("2", "GP1", B), ("3", "GND", PI), ("4", "GP2", B),
-         ("5", "GP3", B), ("6", "GP4", B), ("7", "GP5", B), ("8", "GND", PI),
-         ("9", "GP6", B), ("10", "GP7", B), ("11", "GP8", B), ("12", "GP9", B),
-         ("13", "GND", PI), ("14", "GP10", B), ("15", "GP11", B), ("16", "GP12", B),
-         ("17", "GP13", B), ("18", "GND", PI), ("19", "GP14", B), ("20", "GP15", B)],
-        [("40", "VBUS", P), ("39", "VSYS", PI), ("38", "GND", PI), ("37", "3V3_EN", I),
-         ("36", "3V3", PO), ("35", "ADC_VREF", P), ("34", "GP28", B), ("33", "GND", PI),
-         ("32", "GP27", B), ("31", "GP26", B), ("30", "RUN", I), ("29", "GP22", B),
-         ("28", "GND", PI), ("27", "GP21", B), ("26", "GP20", B), ("25", "GP19", B),
-         ("24", "GP18", B), ("23", "GND", PI), ("22", "GP17", B), ("21", "GP16", B)]),
     "SW_DPDT": ("Slide switch, DPDT (pins 2/5 common; 1/6 on one side, 3/4 on the other)",
         [("1", "A1", P), ("2", "A", P), ("3", "A2", P)],
         [("6", "B1", P), ("5", "B", P), ("4", "B2", P)]),
@@ -218,7 +204,7 @@ def _core_type(sig):
 
 
 SYMBOLS["Core2350B"] = (
-    "Waveshare Core2350B (RP2350B, 16MB flash, PSRAM on B1/B2), four 2x8 headers",
+    "Waveshare Core2350B (RP2350B, 16MB flash, PSRAM on B2), four 2x8 headers",
     [(n, f"{sig}" if sig != "GND" else "GND", _core_type(sig)) for n, sig in
      sorted(CORE_PADS.items(), key=lambda x: int(x[0])) if int(n) <= 32],
     [(n, sig, _core_type(sig)) for n, sig in
@@ -243,27 +229,6 @@ if VARIANT == "core2350b":
     comp("D1", "Device:D_Schottky", "B5819W", "Diode_SMD:D_SOD-123", "B5819W",
          {"1": "VBUS", "2": "+5V"})
 
-# M1: Pimoroni Pico Plus 2 (pin map = firmware/src/board_pins.h)
-pico = {
-    "1": "GP_A0", "2": "GP_A1", "4": "GP_A2", "5": "GP_A3",
-    "6": "GP_D0", "7": "GP_D1", "9": "GP_D2", "10": "GP_D3",
-    "11": "GP_D4", "12": "GP_D5", "14": "GP_D6", "15": "GP_D7",
-    "16": "DVI_D0_P", "17": "DVI_D0_N", "19": "DVI_CK_P", "20": "DVI_CK_N",
-    "21": "DVI_D2_P", "22": "DVI_D2_N", "24": "DVI_D1_P", "25": "DVI_D1_N",
-    "26": "GP_CS_N", "27": "GP_RD_N", "29": "VDP_SEL",
-    "31": "GP_RESET_N", "32": "GP_INT", "34": "GP_WAIT",
-    "36": "+3V3", "39": "VSYS",
-}
-for gnd in ("3", "8", "13", "18", "23", "28", "33", "38"):
-    pico[gnd] = "GND"
-if VARIANT == "picoplus2":
-    comp("M1", f"{LIB}:Pico_Plus_2", "Pimoroni Pico Plus 2",
-         "Module:RaspberryPi_Pico_Common_THT", "", pico)
-
-    # D1: MSX +5V -> VSYS (blocks back-feeding the MSX from USB)
-    comp("D1", "Device:D_Schottky", "B5819W", "Diode_SMD:D_SOD-123", "B5819W",
-         {"1": "VSYS", "2": "+5V"})
-
 # HDMI (DVI) output with 270R series resistors (~500mV TMDS swing into 50R)
 DVI_PAIRS = [("D2", "1", "3"), ("D1", "4", "6"), ("D0", "7", "9"), ("CK", "10", "12")]
 hdmi = {"2": "GND", "5": "GND", "8": "GND", "11": "GND", "17": "GND",
@@ -279,7 +244,7 @@ comp("J2", f"{LIB}:HDMI_A", "HDMI_A",
      "Connector_Video:HDMI_A_Amphenol_10029449-x01xLF_Horizontal",
      "10029449-001RLF", hdmi)
 
-# /CS pull-up so U1 stays disabled while the MSX is off and USB powers the Pico
+# /CS pull-up so U1 stays disabled while the MSX is off and USB powers the module
 comp("R9", "Device:R", "10k", FP_R, "0805W8F1002T5E", {"1": "+3V3", "2": "CS_N"})
 
 # SW1: emulated VDP. Both poles move together; pins 1/6 are on the same side.
@@ -303,5 +268,4 @@ comp("C6", "Device:C", "10u", FP_C, "CL21A106KAYNNNE", {"1": "+5V", "2": "GND"})
 comp("C7", "Device:C", "10u", FP_C, "CL21A106KAYNNNE", {"1": "+3V3", "2": "GND"})
 
 # Nets that need a PWR_FLAG (driven only by passive pins)
-PWR_FLAG_NETS = (["+5V", "GND", "VSYS"] if VARIANT == "picoplus2"
-                 else ["+5V", "GND", "VBUS"])
+PWR_FLAG_NETS = ["+5V", "GND", "VBUS"]
