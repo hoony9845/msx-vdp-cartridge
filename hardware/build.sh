@@ -24,5 +24,3 @@ grep -E "^\*\* Found" $REP/drc.rpt
 # Fabrication outputs
 (cd gen && python3 export_fab.py ../$P ../$FAB)
 (cd gen && PYTHONPATH= python3 export_hole_check.py ../$P ../$FAB/${P}_hole_check.pdf)
-# copy compensated for a printer that shrinks to 96% (see gen/scale_pdf.sh)
-sh gen/scale_pdf.sh $FAB/${P}_hole_check.pdf $FAB/${P}_hole_check_print96.pdf 96 >/dev/null
