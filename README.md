@@ -6,6 +6,8 @@ MSX 실기기에서 **V9990(GFX9000)과 V9968을 가장 저렴하게 경험**해
 실제 V9990 칩이나 FPGA 없이 RP2350 보드 하나가 MSX 버스를 받아 VDP처럼 동작하고,
 화면은 HDMI(DVI 640×480@60)로 출력한다. V9990 모드에서는 I/O 포트 0x60–0x6F를 쓴다.
 
+![MSX V9990/V9968 카트리지 rev 0.3 (Waveshare Core2350B 장착)](docs/images/cartridge-rev0.3.jpg)
+
 | MSX 실기 동작 | Geo3D 테스트 (V9968 + geo3d) |
 |---|---|
 | [![MSX 실기에서 동작하는 모습 (YouTube)](https://img.youtube.com/vi/r0W5C8UGfvY/hqdefault.jpg)](https://youtu.be/r0W5C8UGfvY) | [![Geo3D 테스트 (YouTube)](https://img.youtube.com/vi/VtkUM869Wkc/hqdefault.jpg)](https://youtu.be/VtkUM869Wkc) |
@@ -206,6 +208,8 @@ USB 시리얼 명령(진단용):
 This project is the **cheapest way to try the V9990 (GFX9000) and the V9968 on a real MSX**.
 There is no real V9990 chip or FPGA: a single RP2350 board listens to the MSX bus and behaves like the VDP,
 and the picture goes out over HDMI (DVI 640×480@60). In V9990 mode it uses I/O ports 0x60–0x6F.
+
+![MSX V9990/V9968 cartridge rev 0.3 (Waveshare Core2350B mounted)](docs/images/cartridge-rev0.3.jpg)
 
 | On a real MSX | Geo3D test (V9968 + geo3d) |
 |---|---|
